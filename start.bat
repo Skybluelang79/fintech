@@ -3,9 +3,11 @@ echo ========================================
 echo   Fintech SmartCard - Starting App
 echo ========================================
 
+set ROOT=%~dp0..
+
 echo.
 echo [1/3] Installing frontend dependencies...
-cd /d C:\Users\HP\Desktop\fintech\frontend
+cd /d "%ROOT%\frontend"
 npm install
 
 if %ERRORLEVEL% NEQ 0 (
@@ -16,11 +18,11 @@ if %ERRORLEVEL% NEQ 0 (
 
 echo.
 echo [2/3] Starting frontend server...
-start "Fintech Frontend" cmd /k "cd /d C:\Users\HP\Desktop\fintech\frontend && npm run dev"
+start "Fintech Frontend" cmd /k "cd /d %ROOT%\frontend && npm run dev"
 
 echo.
 echo [3/3] Starting backend server...
-start "Fintech Backend" cmd /k "cd /d C:\Users\HP\Desktop\fintech\backend && php artisan serve"
+start "Fintech Backend" cmd /k "cd /d %ROOT%\backend && php artisan serve --host=127.0.0.1 --port=8000"
 
 echo.
 echo ========================================
